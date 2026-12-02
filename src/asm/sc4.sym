@@ -13088,7 +13088,7 @@ EF:BA3D zapfBatGFXdataPart2
 0000 55614e7b code/game.asm
 
 [rom checksum]
-aaa0db98
+8b84422e
 
 [addr-to-line mapping]
 88:8000 0000:0000001e

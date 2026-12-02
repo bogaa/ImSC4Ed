@@ -1,0 +1,74 @@
+{
+  "version": 8,
+  "current": 0,
+  "entries": [
+    {
+      "kind": "file",
+      "name": "spriteGFX_9_crumblingBlocksAndRings.fig",
+      "path": "../sprite/spriteGFX_9_crumblingBlocksAndRings.fig",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "custom",
+        "compression_id": "compression.none",
+        "palette_view_preset_id": "preset.palette.ega-indexed"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "colors": [
+          "#FF000000",
+          "#FFA5ADE7",
+          "#FF7B8CBD",
+          "#FF52638C",
+          "#FF31396B",
+          "#FF184A21",
+          "#FF182110",
+          "#FF101808",
+          "#FFD6E7FF",
+          "#FF213129",
+          "#FF000000",
+          "#FFEFDEAD",
+          "#FFEFAD5A",
+          "#FFA54A10",
+          "#FF842900",
+          "#FF421000"
+        ]
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "spritePAL_Stage9_zapfBatQuater00.col",
+      "path": "../sprite/spritePAL_Stage9_zapfBatQuater00.col",
+      "palette_preset_id": "preset.palette.bgr555",
+      "session": {
+        "pixel_preset_id": "preset.pixel.view-as-palette",
+        "palette_preset_id": "preset.palette.bgr555",
+        "palette_mode": "file",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      }
+    }
+  ]
+}
