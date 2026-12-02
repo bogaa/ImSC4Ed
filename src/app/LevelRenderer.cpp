@@ -45,90 +45,191 @@ namespace {
     return std::clamp(value, low, high);
 }
     
-    static unsigned EventAssemblyOffset(const EventInfo& event)
-{
-    switch (event.eventId & 0xFF) {
-    case 0x01: return 0x9061;
-    case 0x02: return 0x900C;
-    case 0x03: return 0xA4F8;
-    case 0x04: return 0xA693;
-    case 0x07: return 0x916B;
-    case 0x08: return 0x89D1;
-    case 0x09: return 0x8BEA;
-    case 0x0A: return 0x8CFA;
-    case 0x0B: return 0x8D70;
-    case 0x0C: return 0x8D61;
-    case 0x0D: return 0x8F2E;
-    case 0x0E: return 0x80D2;
-    case 0x0F: return 0x8EAB;
-    case 0x10: return 0x8EB9;
-    case 0x11:
-    case 0x12: return 0x8AF4;
-    case 0x14: return 0xA619;
-    case 0x16: return 0xA682;
-    case 0x17: return 0xA6EF;
-    case 0x2A: return 0xAD7D;
-    case 0x2C: return 0x99EE;
-    case 0x30: return 0x8DEF;
-    case 0x31: return 0x93BE;
-    case 0x32: return 0x8A41;
-    case 0x33: return 0x8B66;
-    case 0x34: return 0x8D89;
-    case 0x35: return 0x9A8C;
-    case 0x36: return 0x9AC7;
-    case 0x37: return 0xA5A5;
-    case 0x3A: return 0xA597;
-    case 0x3B: return 0xA54A;
-    case 0x3C: return 0x8AA3;
-    case 0x3E: return 0x8976;
-    case 0x3F: return 0xA5AA;
-    case 0x40: return 0xA54A;
-    case 0x42: return 0x90D7;
-    case 0x43: return 0x97BB;
-    case 0x44: return 0xA5D1;
-    case 0x4A: return 0xA754;
-    case 0x4B: return 0x8A6F;
-    case 0x4C: return 0x8C58;
-    case 0x4D: return 0xA7BC;
-    case 0x4E: return 0x918E;
-    case 0x51: return 0x8C6D;
-    case 0x52: return 0x8F5C;
-    case 0x53: return 0x814F;
-    case 0x54: return 0x9226;
-    case 0x56: return 0x919D;
-    case 0x57: return 0x9387;
-    case 0x58: return 0x92FB;
-    case 0x59: return 0x9390;
-    case 0x5A: return 0x8E41;
-    case 0x5B: return 0x8E6B;
-    case 0x5C: return 0x9A6A;
-    case 0x5D: return 0x95A1;
-    case 0x5E: return 0x94C7;
-    case 0x60: return 0xA50C;
-    case 0x61: return 0xA85B;
-    case 0x62: return 0xA84A;
-    case 0x64: return 0xA869;
-    case 0x66: return 0xD9C4; 
-    case 0x69: return 0x9470;
-    case 0x6B: return 0x8D50;
-    case 0x6C: return 0xA87F;
-    case 0x6D: return 0x965A;
-    case 0x6E: return 0x96BE;
-    case 0x6F: return 0x9648;
-    case 0x71: return 0x962E;
-    case 0x70: return 0x968B;
-    case 0x72: return 0x9717;
-    case 0x73: return 0x96E4;
-    case 0x74: return 0x9730;
-    case 0x75: return 0x973F;
-    case 0x76: return 0x984C;
-    case 0x78: return 0x8DCC;
-    case 0x79: return 0x8DDD;
-    case 0x7B: return 0x8B66;
-    case 0x7E: return 0x95EB;
-    case 0x7F: return 0x9B59;
-    default: break;
-    }
+    static unsigned EventAssemblyOffset(const SC4Core& core, const EventInfo& event)
+    //static unsigned EventAssemblyOffset(const EventInfo& event) 
+    {      
+        switch (event.eventId & 0xFF) {
+        case 0x01: return 0x9061;
+        case 0x02: return 0x900C;
+        case 0x03: return 0xA4F8;
+        case 0x04: return 0xA693;
+        case 0x07: return 0x916B;
+        case 0x08: return 0x89D1;
+        case 0x09: return 0x8BEA;
+        case 0x0A: return 0x8CFA;
+        case 0x0B: return 0x8D70;
+        case 0x0C: return 0x8D61;
+        case 0x0D: return 0x8F2E;
+        case 0x0E: return 0x80D2;
+        case 0x0F: return 0x8EAB;
+        case 0x10: return 0x8EB9;
+        case 0x11:
+        case 0x12: return 0x8AF4;
+        case 0x14: return 0xA619;
+        case 0x16: return 0xA682;
+        case 0x17: return 0xA6EF;
+
+        // items, this will make it show up as enemy as well.. what makes it look messy 
+        // case 0x18: return 0x816D;
+        // case 0x19: return 0x8172;
+        // case 0x1a: return 0x814A;
+        // case 0x1b: return 0x814F;
+        // case 0x1c: return 0x8154;
+        // case 0x1d: return 0x815E;
+        // case 0x1e: return 0x8168;
+        // case 0x1f: return 0x8177;
+        // case 0x20: return 0x817C;
+        // case 0x21: return 0x8181;
+        // case 0x22: return 0x8186;
+        // case 0x23: return 0x818B;
+        // case 0x24: return 0x8190;
+        // case 0x25: return 0x8195;
+        // case 0x26: return 0x819A;
+        // case 0x27: return 0x819F;
+        // case 0x28: return 0x81A9;
+
+        case 0x2C: return 0x99EE;
+        case 0x30: return 0x8DEF;
+        case 0x31: return 0x93BE;
+        case 0x32: return 0x8A41;
+        case 0x33: return 0x8B66;
+        case 0x34: return 0x8D89;
+        case 0x35: return 0x9A8C;
+        case 0x36: return 0x9AC7;
+        case 0x37: return 0xA5A5;
+        case 0x3A: return 0xA597;
+        case 0x3B: return 0xA54A;
+        case 0x3C: return 0x8AA3;
+        case 0x3E: return 0x8976;
+        case 0x3F: return 0xA5AA;
+        case 0x40: return 0xA54A;
+        case 0x42: return 0x90D7;
+        case 0x43: return 0x97BB;
+        case 0x44: return 0xA5D1;
+        case 0x4A: return 0xA754;
+        case 0x4B: return 0x8A6F;
+        case 0x4C: return 0x8C58;
+        case 0x4D: return 0xA7BC;
+        case 0x4E: return 0x918E;
+        case 0x51: return 0x8C6D;
+        case 0x52: return 0x8F5C;
+        case 0x53: return 0x814F;
+        case 0x54: return 0x9226;
+        case 0x56: return 0x919D;
+        case 0x57: return 0x9387;
+        case 0x58: return 0x92FB;
+        case 0x59: return 0x9390;
+        case 0x5A: return 0x8E41;
+        case 0x5B: return 0x8E6B;
+        case 0x5C: return 0x9A6A;
+        case 0x5D: return 0x95A1;
+        case 0x5E: return 0x94C7;
+        case 0x60: return 0xA50C;
+        case 0x61: return 0xA85B;
+        case 0x62: return 0xA84A;
+        case 0x64: return 0xA869;
+        case 0x66: return 0xD9C4;
+        case 0x69: return 0x9470;
+        case 0x6B: return 0x8D50;
+        case 0x6C: return 0xA87F;
+        case 0x6D: return 0x965A;
+        case 0x6E: return 0x96BE;
+        case 0x6F: return 0x9648;
+        case 0x71: return 0x962E;
+        case 0x70: return 0x968B;
+        case 0x72: return 0x9717;
+        case 0x73: return 0x96E4;
+        case 0x74: return 0x9730;
+        case 0x75: return 0x973F;
+        case 0x76: return 0x984C;
+        case 0x78: return 0x8DCC;
+        case 0x79: return 0x8DDD;
+        case 0x7B: return 0x8B66;
+        case 0x7E: return 0x95EB;
+        case 0x7F: return 0x9B59;
+        default: break;
+        }
+        //making a dynamic table work would require a lot of work.            
+        //switch (event.eventId & 0xFF) {
+        //case 0x01: return 0x9061;
+        //case 0x02: return (ReadWordAt(core, 0x81FC00));
+        //case 0x03: return (ReadWordAt(core, 0x81FCA0));
+        //case 0x04: return 0xA693;
+        //case 0x07: return (ReadWordAt(core, 0x81C1BB));
+        //case 0x08: return (ReadWordAt(core, 0x81A5CC));
+        //case 0x09: return (ReadWordAt(core, 0x81A5E0));
+        //case 0x0A: return (ReadWordAt(core, 0x81A606));
+        //case 0x0B: return (ReadWordAt(core, 0x81A640));
+        //case 0x0C: return (ReadWordAt(core, 0x81FB5A));
+        //case 0x0D: return (ReadWordAt(core, 0x81E76B));
+        //case 0x0E: return (ReadWordAt(core, 0x81A654));
+        //case 0x0F: return 0x8EAB;
+        //case 0x10: return (ReadWordAt(core, 0x81A80E));
+        //case 0x11: return (ReadWordAt(core, 0x81B2F1));
+        //case 0x12: return (ReadWordAt(core, 0x81B2E9));
+        //case 0x14: return 0xA619;
+        //case 0x16: return 0xA682;
+        //case 0x17: return 0xA6EF;
+        //case 0x2C: return (ReadWordAt(core, 0x81BFA3));
+        //case 0x30: return 0x8DEF;
+        //case 0x31: return (ReadWordAt(core, 0x81B2ED));
+        //case 0x32: return (ReadWordAt(core, 0x81B219));
+        //case 0x33: return 0x8B66;
+        //case 0x34: return (ReadWordAt(core, 0x81B2BF));
+        //case 0x35: return (ReadWordAt(core, 0x81EEFD));
+        //case 0x36: return (ReadWordAt(core, 0x81C033));
+        //case 0x37: return (ReadWordAt(core, 0x81B74B));
+        //case 0x3A: return 0xA597;
+        //case 0x3B: return (ReadWordAt(core, 0x81B763));
+        //case 0x3C: return (ReadWordAt(core, 0x81B363));
+        //case 0x3E: return (ReadWordAt(core, 0x81B387));
+        //case 0x3F: return (ReadWordAt(core, 0x81B74B));
+        //case 0x40: return (ReadWordAt(core, 0x81B763));
+        //case 0x42: return (ReadWordAt(core, 0x81B945));
+        //case 0x43: return (ReadWordAt(core, 0x81BF8F));
+        //case 0x44: return 0xA5D1;
+        //case 0x4A: return (ReadWordAt(core, 0x81C30F));
+        //case 0x4B: return (ReadWordAt(core, 0x81C359));
+        //case 0x4C: return (ReadWordAt(core, 0x81C367));
+        //case 0x4D: return 0xA7BC;
+        //case 0x4E: return 0x918E;
+        //case 0x51: return (ReadWordAt(core, 0x81C375));
+        //case 0x52: return (ReadWordAt(core, 0x81C465));
+        //case 0x53: return (ReadWordAt(core, 0x81D0BF));
+        //case 0x54: return (ReadWordAt(core, 0x81C4B1));
+        //case 0x56: return (ReadWordAt(core, 0x81B2F9));
+        //case 0x57: return (ReadWordAt(core, 0x81BB9B));
+        //case 0x58: return (ReadWordAt(core, 0x81BBBB));
+        //case 0x59: return (ReadWordAt(core, 0x81BF79));
+        //case 0x5A: return (ReadWordAt(core, 0x848E41));
+        //case 0x5B: return (ReadWordAt(core, 0x81BBE9));
+        //case 0x5C: return (ReadWordAt(core, 0x81FB82));
+        //case 0x5D: return 0x95A1;
+        //case 0x5E: return 0x94C7;
+        //case 0x60: return 0xA50C;
+        //case 0x61: return 0xA85B;
+        //case 0x62: return 0xA84A;
+        //case 0x64: return 0xA869;
+        //case 0x66: return (ReadWordAt(core, 0x81E07C));
+        //case 0x69: return (ReadWordAt(core, 0x81B2F5));
+        //case 0x6B: return (ReadWordAt(core, 0x81BBF3));
+        //case 0x6C: return (ReadWordAt(core, 0x81A86D));
+        //case 0x6D: return (ReadWordAt(core, 0x81BC0F));
+        //case 0x6E: return (ReadWordAt(core, 0x81BC19));
+        //case 0x6F: return (ReadWordAt(core, 0x81BC3F));
+        //case 0x71: return (ReadWordAt(core, 0x81BC3F));
+        //case 0x72: return (ReadWordAt(core, 0x81BC49));
+        //case 0x73: return (ReadWordAt(core, 0x81BC69));
+        //case 0x74: return (ReadWordAt(core, 0x81BC97));
+        //case 0x75: return (ReadWordAt(core, 0x81BF37));
+        //case 0x76: return (ReadWordAt(core, 0x81BF4B));
+        //case 0x78: return (ReadWordAt(core, 0x81B2CD));
+        //case 0x79: return (ReadWordAt(core, 0x81B2B5));
+        //case 0x7B: return (ReadWordAt(core, 0x81B267));
+        //case 0x7E: return (ReadWordAt(core, 0x81E890));
+        //case 0x7F: return (ReadWordAt(core, 0x81D01F));
+        //default: break;
+    
 
     if (event.eventId == 0x06) {
         switch (event.eventSubId & 0xFF) {
@@ -1269,7 +1370,7 @@ void LevelRenderer::DrawTileBehaviorEditor(EditorState& state)
         state.customTileCollisionType = std::clamp(state.customTileCollisionType, 0, 0xFE);
     }
     ImGui::SameLine();
-    if (ImGui::Button("Costum")) {
+    if (ImGui::Button("Custom")) {
         applyBehavior(static_cast<WORD>(state.customTileCollisionType));
     }
     
@@ -1907,7 +2008,7 @@ void LevelRenderer::DrawEventSprite(SC4Core& core, const EventInfo& event, ImDra
         return;
     }
 
-    const unsigned assemblyOffset = EventAssemblyOffset(event);
+    const unsigned assemblyOffset = EventAssemblyOffset(core, event);
     if (assemblyOffset == 0) {
         return;
     }
@@ -1988,7 +2089,7 @@ void LevelRenderer::DrawEventThumbnail(SC4Core& core, ImDrawList* drawList, ImVe
             }
         }
     } else if (event.type == EVENT_TYPE_ENEMY || event.type == EVENT_TYPE_OBJECT) {
-        const unsigned assemblyOffset = EventAssemblyOffset(event);
+        const unsigned assemblyOffset = EventAssemblyOffset(core, event);
         unsigned slotOffset = 0;
         if (assemblyOffset != 0 && TryGetSpriteSlotOffset(core, event, slotOffset)) {
             measureAssembly(assemblyOffset, slotOffset, bounds);
@@ -2045,7 +2146,7 @@ void LevelRenderer::DrawEventThumbnail(SC4Core& core, ImDrawList* drawList, ImVe
     } else {
         unsigned slotOffset = 0;
         if (TryGetSpriteSlotOffset(core, event, slotOffset)) {
-            DrawSpriteAssembly(core, drawList, origin, scale, -bounds.left, -bounds.top, EventAssemblyOffset(event), slotOffset);
+            DrawSpriteAssembly(core, drawList, origin, scale, -bounds.left, -bounds.top, EventAssemblyOffset(core, event), slotOffset);
         }
     }
 

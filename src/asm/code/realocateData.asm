@@ -2,12 +2,15 @@
   
   !EvBaseListUpdate = 1 
   !realocateExpandData = 1
- 
+
+
+
 if !realocateExpandData == 1
+pushtable
+cleartable    ; make label searchable with ascii in rom 
 
-{ ; -- data realocated
+{ ; -- data realocated data
 
-}
 org $a88000
 check bankcross off
     db "BLOCK MAPS  ",$FF                          ; info and pading, fooder is numbered in case you need to find it.         
@@ -457,6 +460,9 @@ org $89800D
 org $8A800D     
     playerSpriteData06:                            : dl $802003 : incbin "code/gfxData/player/simonSheet.fig":$c000..$e000                  : db "SIMON SHEET 7"
     playerSpriteData07:                            : dl $802003 : incbin "code/gfxData/player/simonSheet.fig":$e000..$10000                 : db "SIMON SHEET 8"
+    
+}    
+    
 { ; -- boss pointers ------------------------------------------------- 
 
 org $81B9D6
@@ -885,7 +891,11 @@ org $81F9DC
 
 }
 
+pulltable 
 endif  
+
+
+
 
 { ; -- block data sets ----------------------------------------------- 
 
@@ -3851,809 +3861,199 @@ org $86FFFF
 { ; -- palette data alocation
 org $86B930 ; $86BA84 ; $86C529         ; org $86C800							; can be moved!
 pad $86C5B0 
- konamiScreenDataPaletteData00:
-    dw $001F                             ;86C800|        |      ; size of palette data 
-		incbin "code/gfxData/misc/PAL_konamiScreen00.col"
 
-    konamiScreenDataPaletteData01:
-    dw $001F                             ;86C822|        |      ;
-		incbin "code/gfxData/misc/PAL_konamiScreen01.col"
-
-    konamiScreenDataPaletteData02:
-    dw $001F                             ;86C844|        |      ;
-		incbin "code/gfxData/misc/PAL_konamiScreen02.col"
-
-    konamiScreenDataPaletteData03:
-    dw $001F                             ;86C866|        |      ;
-		incbin "code/gfxData/misc/PAL_konamiScreen03.col"
-
-    konamiScreenDataPaletteData04:
-    dw $001F                             ;86C888|        |      ;
-		incbin "code/gfxData/misc/PAL_konamiScreen04.col"
-
-    titleScreenPaletteData01:
-    dw $00DF                             ;86C9AC|        |      ;
-		incbin "code/gfxData/misc/PAL_titleScreen.col"
-
-    introStoryScreenPaletteData00:
-    dw $003F                             ;86CA8E|        |      ;
-		incbin "code/gfxData/misc/PAL_mapWater00.col":$0040..$0080
-
-    introStoryScreenPaletteData01:
-    dw $0007                             ;86CAD0|        |      ;
-		incbin "code/gfxData/misc/PAL_mapWater01_Anim.col"
-
-	introStoryScreenPaletteData06:
-		dw $007F                             ;86CAFC|        |      ; 
-		incbin "code/gfxData/misc/PAL_PW_screenTiles.col"
-
-	introStoryScreenPaletteData08:
-		dw $009F                             ;86CB84|        |      ; title redGravyard lol 
-		incbin "code/gfxData/misc/PAL_titleCrittersSprite.col"
-
-  mainSpritePaletteData:
-    dw $00FF                             ;86C8AA|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_0_main.col"
-
-	paletteDataBossDeath_19:
-		dw $005F                             ;86DDCC|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_death.col"
-
-;pad $86C98C  
-;assert pc() <= $86C98C                    ; this offset is used to display info in SC4Ed 
-  mainHUDpaletteData:
-    dw $001D                             ;86C98C|        |      ;
-		incbin "code/gfxData/misc/PAL_HUD_FONT.col":$0002..$0020 
-
-	BGcolorLoadScreens:
-		dw $0001                             ;86CAF8|        |      ; 
-		incbin "code/gfxData/misc/PAL_BG_color.col"
-
-  introStoryScreenPaletteData02:
-		dw $0007                             ;86CADA|        |      ;
-		incbin "code/gfxData/misc/PAL_mapWater02_Anim.col"
-
-  introStoryScreenPaletteData03:
-		dw $0007                             ;86CAE4|        |      ;
-		incbin "code/gfxData/misc/PAL_mapWater03_Anim.col"
-
-	introStoryScreenPaletteData04:
-		dw $0007                             ;86CAEE|        |      ;
-		incbin "code/gfxData/misc/PAL_mapWater04_Anim.col"
-
-	introStoryScreenPaletteData07:
-		dw $0003                             ;86CB7E|        |      ; red
-		incbin "code/gfxData/misc/PAL_PW_screenRED.col"
-
-	titleScreenThunderPAL:
-		dw $017F                             ;86CC26|        |      ;
-		incbin "code/gfxData/misc/PAL_titleScreenThunder.col"
-
-	introStoryScreenPaletteData10:
-		dw $001F                             ;86CDA8|        |      ;
-		incbin "code/gfxData/misc/PAL_nameScreenFlame.col"
-
-	introStoryScreenPaletteData11:
-		dw $005F                             ;86CDCA|        |      ;
-		incbin "code/gfxData/misc/PAL_nameScreenTiles.col"
-
-	introStoryScreenPaletteData12:
-		dw $001F                             ;86CE2C|        |      ;	same as namescreen Flame
-		incbin "code/gfxData/misc/PAL_ScreenFlame.col"						
-
-	introStoryScreenPaletteData13:
-		dw $013F                             ;86CE4E|        |      ;
-		incbin "code/gfxData/misc/PAL_introScreenWhip.col"
-
-	introStoryScreenPaletteData14:
-		dw $003F                             ;86CF90|        |      ;
-		incbin "code/gfxData/misc/PAL_mapScreenBorders.col"
-
-	introStoryScreenPaletteData15:
-		dw $007F                             ;86CFD2|        |      ; 
-		incbin "code/gfxData/misc/PAL_map_2_tiles.col":$00a0..$0120
-
-	introStoryScreenPaletteData16:
-		dw $00BF                             ;86D054|        |      ;
-		incbin "code/gfxData/misc/PAL_mapLogo.col"
-
-	introStoryScreenPaletteData17:
-		dw $00FF                             ;86D116|        |      ;
-		incbin "code/gfxData/misc/PAL_introGraveAnim_17.col"
-	introAnimNight_17:
-		incbin "code/gfxData/misc/PAL_introGraveAnimNight_17.col"
-
-	introStoryScreenPaletteData18:
-		dw $003F                             ;86D218|        |      ;
-		incbin "code/gfxData/misc/PAL_introGraveStart.col"
-
-	introStoryScreenPaletteData19:
-;		dw $007B                             ;86D259|        |      ;	
-		db $7B
-	introPalettAnimTrickery:				 ;86D25A|        |      ;
-		db $00
-		incbin "code/gfxData/misc/PAL_introGraveAnim_19.col"
-	introAnimNight_19:
-		incbin "code/gfxData/misc/PAL_introGraveAnimNight_19.col"
-
-	paletteDataSpriteStagel09_gold01:
-		dw $001F                             ;86D4DA|        |      ; 
-		incbin "code/gfxData/sprite/spritePAL_Stage9_gold01.col"
-
-	morePaletteData00:
-		dw $017F                             ;86D4FC|        |      ;
-		incbin "code/gfxData/misc/PAL_endingTiles.col"
-
-	paletteDataMain0500:
-		dw $001F                             ;86D67E|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_koranot_00.col"
-
-	paletteDataMain0501:
-		dw $001F                             ;86D6A0|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_koranot_01.col"
-
-	paletteDataMain0502:
-		dw $001F                             ;86D6C2|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_koranot_02.col"
-
-	paletteDataMain0512:
-		dw $003F                             ;86D816|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_dancer.col"
-
-	paletteDataBossRowdin0513:
-		dw $003F                             ;86D858|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_rowdin.col"
-
-	paletteDataMain0514:
-		dw $001F                             ;86D89A|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_zapfBat_00.col"
-
-	paletteDataMain0515:
-		dw $001F                             ;86D8BC|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_zapfBat_01.col"
-
-;	paletteDataMain0516:
-;		dw $005F                             ;86D8DE|        |      ;
-;		incbin "code/gfxData/misc/unused/unused_paletteDataMain0516.col"
-
-	morePaletteBossGetHitColor01:
-		dw $003F                             ;86D940|        |      ;
-		incbin "code/gfxData/sprite/bosses/bossGetHitColor01.col"
-
-	morePaletteData02:
-    dw $001F                             ;86D982|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_medusa_01.col"
-
-	morePaletteData03:
-		dw $005F                             ;86D9A4|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_medusa_02.col"
-
-	morePaletteData04:
-		dw $001F                             ;86DA06|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_medusa_00.col"
-
-	morePaletteData05:
-		dw $005F                             ;86DA28|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_viper.col"
-
-	morePaletteData06:
-		dw $005F                             ;86DA8A|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_puwexil_00.col"
-
-	morePaletteData07:
-		dw $001F                             ;86DAEC|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_puwexil_01.col"
-
-	morePaletteData08:
-		dw $001F                             ;86DB0E|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_frank_bottle_00.col"
-
-	morePaletteData09:
-		dw $001F                             ;86DB30|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_frank_bottle_01.col"
-
-	morePaletteData10:
-		dw $001F                             ;86DB52|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_frank.col"
-
-	morePaletteData11:
-		dw $001F                             ;86DB74|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_frank_bottle_02.col"
-
-	morePaletteData12:
-		dw $005F                             ;86DB96|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_gaibone_00.col"
-
-	morePaletteData13:
-		dw $005F                             ;86DBF8|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_gaibone_01.col"
-
-	morePaletteData14:
-		dw $005F                             ;86DC5A|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_slogra_00.col"
-
-	moreSingleColorLoad00:
-    dw $0001                             ;86DCBC|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_slogra_singlCo_00.col"
-
-	morePaletteData15:
-		dw $005F                             ;86DCC4|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_slogra_01.col"
-
-	morePaletteData16:
-		dw $005F                             ;86DD26|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_grakul.col"
-
-	morePaletteData17:
-		dw $001F                             ;86DD88|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_mummy_00.col"
-
-	morePaletteData18:
-		dw $001F                             ;86DDAA|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_mummy_01.col"
-
-	moreSingleColorLoad02:
-		dw $0001                             ;86DE2E|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_death_singlCo_00.col"
-
-	moreSingleColorLoad03:
-		dw $0003                             ;86DE32|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_death_singlCo_01.col"
-
-	paletteDataSpriteStagel0B_drac01:
-		dw $003F                             ;86DE38|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_drac01.col"
-
-	paletteDataAnimationXX08:
-		dw $0001                             ;86DE7A|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_drac_A0.col"
-
-	paletteDataSpriteStagel05_castlEntrance:
-		dw $001F                             ;86DE7E|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage5_castlEntrance.col"
-
-	paletteDataStage1Beginning:
-		dw $00DF                             ;86DEA0|        |      ; 
-		incbin "code/gfxData/tiles/lvlPAL_stage1_entrance.col"
-
-	paletteDataSpriteStage1Beginning:
-		dw $003F                             ;86DF42|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_0.col"
-
-	paletteDataTilesStagel01_Garden:
-		dw $00DF                             ;86DF84|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage1_Garden.col"
-
-	paletteDataSpriteStagel01_Garden:
-		dw $001F                             ;86E046|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage1_Garden.col"
-
-	paletteDataAnimationStagel01_Garden00:
-		dw $0003                             ;86E068|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_1_Garden00.col"
-
-	paletteDataAnimationStagel01_Garden01:
-		dw $0003                             ;86E06E|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_1_Garden01.col"
-
-	paletteDataTilesStagel01_Castle:		
-		dw $00DF                             ;86E074|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage1_Castle.col"
-		
-	paletteDataSpriteStagel01_Castle:
-		dw $001F                             ;86E136|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage1_Castle.col"
-
-	paletteDataAnimationStagel01_Castle00:
-		dw $0005                             ;86E158|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_1_Castle00.col"
-
-	paletteDataAnimationStagel01_Castle01:
-		dw $0005                             ;86E160|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_1_Castle01.col"
-
-	paletteDataAnimationStagel01_Castle02:
-		dw $0005                             ;86E168|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_1_Castle02.col"
-
-	paletteDataTilesStagel01_Stable:
-		dw $00DF                             ;86E170|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage1_Stable.col"
-
-	paletteDataSpriteTilesStagel01_Stable:
-		dw $003F                             ;86E232|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage1_Stable.col"
-
-	paletteDataTilesStagel02_graveyard:
-		dw $00DF                             ;86E274|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage2_graveyard.col"
-
-	paletteDataSpriteStagel02_graveyard:
-		dw $001F                             ;86E316|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage2_graveyard.col"
-
-	paletteDataTilesStagel02_swamp00:
-		dw $00DF                             ;86E338|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage2_swamp00.col"
-
-	paletteDataSpriteStagel02_swamp:
-		dw $001F                             ;86E3FA|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage2_swamp.col"
-
-	paletteDataAnimationStagel02_Swamp00:
-		dw $000B                             ;86E41C|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_2_Swamp00.col"
-
-	paletteDataAnimationStagel02_Swamp01:
-		dw $000B                             ;86E42A|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_2_Swamp01.col"
-
-	paletteDataAnimationStagel02_Swamp02:
-		dw $000B                             ;86E438|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_2_Swamp02.col"
-
-	paletteDataAnimationStagel02_Swamp03:
-		dw $000B                             ;86E446|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_2_Swamp03.col"
-
-	paletteDataAnimationStagel02_Swamp04:
-		dw $000B                             ;86E454|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_2_Swamp04.col"
-
-	paletteDataAnimationStagel02_Swamp05:
-		dw $000B                             ;86E462|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_2_Swamp05.col"
-
-	paletteDataTilesStagel02_waterSlide00:
-		dw $00DF                             ;86E470|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage2_waterSlide00.col"
-
-	paletteDataAnimationWaterSlide00:
-		dw $000B                             ;86E552|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_2_WaterSlide00.col"
-
-	paletteDataAnimationWaterSlide01:
-		dw $000B                             ;86E560|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_2_WaterSlide01.col"
-
-	paletteDataAnimationWaterSlide02:
-		dw $000B                             ;86E56E|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_2_WaterSlide02.col"
-
-	paletteDataAnimationWaterSlide03:
-		dw $000B                             ;86E57C|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_2_WaterSlide03.col"
-
-	paletteDataAnimationWaterSlide04:
-		dw $000B                             ;86E58A|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_2_WaterSlide04.col"
-
-	paletteDataAnimationWaterSlide05:
-		dw $000B                             ;86E598|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_2_WaterSlide05.col"
-
-	paletteDataAnimationWaterSlide10:
-		dw $0003                             ;86E5A6|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_2_WaterSlide10.col"
-
-	paletteDataAnimationWaterSlide11:
-		dw $0003                             ;86E5AC|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_2_WaterSlide11.col"
-
-	paletteDataSpriteStagel02_waterSlide:
-		dw $001F                             ;86E5B2|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage2_waterSlide.col"
-
-	paletteDataTilesStagel03_cave:
-		dw $00DF                             ;86E5D4|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage3_cave.col"
-
-	paletteDataSpriteStagel03_cave00:
-		dw $001F                             ;86E658|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage3_cave00.col"
-
-	paletteDataTilesStagel03_waterfall:
-		dw $00DF                             ;86E67A|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage3_waterfall.col"
-
-	paletteDataSpritesStagel03_waterfall:
-		dw $001F                             ;86E73C|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage3_waterfall.col"
-
-	paletteDataAnimationWaterfall00:
-		dw $0009                             ;86E75E|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_3_waterFall_00.col"
-
-	paletteDataAnimationWaterfal01:
-		dw $0009                             ;86E76A|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_3_waterFall_01.col"
-
-	paletteDataTilesStagel03_aquaduct:
-		dw $00DF                             ;86E776|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage3_aquaduct.col"
-
-	paletteDataSpriteStagel03_aquaduct:
-		dw $001F                             ;86E838|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage3_aquaduct.col"
-
-	paletteDataAnimationAquaduct00:
-		dw $0009                             ;86E85A|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_3_Aquaduct00.col"
-
-	paletteDataAnimationAquaduct01:
-		dw $0009                             ;86E866|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_3_Aquaduct01.col"
-
-	paletteDataAnimationAquaduct02:
-		dw $0009                             ;86E872|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_3_Aquaduct02.col"
-
-	paletteDataAnimationAquaduct03:
-		dw $0009                             ;86E87E|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_3_Aquaduct03.col"
-
-	paletteDataAnimationAquaduct04:
-		dw $0009                             ;86E88A|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_3_Aquaduct04.col"
-
-	paletteDataTilesStagel04_SkullTower:
-		dw $00DF                             ;86E896|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage4_SkullTower.col"
-
-	paletteDataSpriteStagel04_SkullTower:
-		dw $001F                             ;86E938|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage4_SkullTower.col"
-
-	paletteDataAnimationSkullTower00:
-		dw $0001                             ;86E95A|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_4_SkullTower00.col"
-
-	paletteDataTilesStagel04_RotatingRoom:
-		dw $00DF                             ;86E95E|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage4_RotatingRoom.col"
-
-	paletteDataSprtieStagel04_RotatingRoom:
-		dw $001F                             ;86E9A0|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage4_RotatingRoom.col"
-
-	paletteDataTilesStagel04_washingmachine:
-		dw $00DF                             ;86E9C2|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage4_washingmachine.col"
-
-	paletteDataSpriteStagel04_washingmachine:
-		dw $001F                             ;86EA44|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage4_washingmachine.col"
-
-	paletteDataTilesStagel04_koranotQuater:
-		dw $00DF                             ;86EA66|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage4_koranotQuater.col"
-
-	paletteDataSprtieStagel04_koranotQuater:
-		dw $001F                             ;86EB28|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage4_koranotQuater.col"
-
-	paletteDataTilesStagel05_blueGune:
-		dw $00DF                             ;86EB4A|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage5_blueGune.col"
-	
-	paletteDataAnimationBlueGune:
-		dw $0005                             ;86EC0C|        |      ;		
-		incbin "code/gfxData/tiles/lvlPAL_Anim_5_BlueGune.col"
-	
-	paletteDataTilesStagel05_castlEntrance:
-		dw $00DF                             ;86EC14|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage5_castlEntrance.col"
-
-	paletteDataAnimationCastleEntrance:
-		dw $0001                             ;86EC96|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_6_CastleEntrance.col"
-
-	paletteDataTilesStagel06_castleEntrance:
-		dw $00DF                             ;86EC9A|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage6_castleEntrance.col"
-
-	paletteDataTilesStagel06_chandelire:
-		dw $00DF                             ;86ED3C|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage6_chandelire.col"
-
-	paletteDataSpriteStagel06_chandelire:
-		dw $001F                             ;86ED9E|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage6_chandelire.col"
-
-	paletteDataAnimationChandelires:
-		dw $0001                             ;86EDC0|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_6_Chandelires.col"
-
-	paletteDataTilesStagel06_middle:
-		dw $00DF                             ;86EDC4|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage6_middle.col"
-
-	paletteDataSpritesStagel06_middle:
-		dw $001F                             ;86EE86|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage6_middle.col"
-
-	paletteDataAnimationCastleMiddle:
-		dw $0003                             ;86EEA8|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_6_CastleMiddle.col"
-
-	paletteDataTilesStagel06_danceQuater:
-		dw $00DF                             ;86EEAE|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage6_danceQuater.col"
-
-	paletteDataAnimationLiberarry00:
-		dw $0005                             ;86EF70|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_7_Liberarry00.col"
-
-	paletteDataAnimationLiberarry01:
-		dw $0005                             ;86EF78|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_7_Liberarry01.col"
-
-	paletteDataTilesStagel07_liberarry:
-		dw $00DF                             ;86EF80|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage7_liberarry.col"
-
-	paletteDataSpriteStagel07_liberarry:
-		dw $001F                             ;86F042|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage7_liberarry.col"
-
-	paletteDataAnimationDungeon00:
-		dw $0003                             ;86F064|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_8_Dungeon00.col"
-
-	paletteDataTilesStagel08_dungeon:
-		dw $00DF                             ;86F06A|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage8_dungeon1.col"
-
-	paletteDataSpriteStagel08_dungeon:
-		dw $001F                             ;86F10C|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage8_dungeon2.col"
-
-	paletteDataAnimationDungeon01:
-		dw $0001                             ;86F12E|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_8_Dungeon01.col"
-
-	paletteDataTilesStage08_dungeon:
-		dw $00DF                             ;86F132|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage8_dungeon.col"
-
-	paletteDataAnimationGold00:
-		dw $0005                             ;86F1D4|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_9_Gold00.col"
-
-	paletteDataAnimationGold01:
-		dw $0005                             ;86F1DC|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_9_Gold01.col"
-
-	paletteDataAnimationGold02:
-		dw $0005                             ;86F1E4|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_9_Gold02.col"
-
-	paletteDataSpriteStage08_dungeon:
-		dw $001F                             ;86F1EC|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage8_dungeon.col"
-
-	paletteDataTilesStagel08_frankQuater:
-		dw $00DF                             ;86F20E|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage8_frankQuater.col"
-
-	paletteDataSpriteStagel08_frankQuater:
-		dw $001F                             ;86F2D0|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage8_frankQuater.col"
-
-	paletteDataTilesStagel09_gold:
-		dw $00DF                             ;86F2F2|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage9_gold.col"
-
-	paletteDataSpriteStagel09_gold00:
-		dw $001F                             ;86F394|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage9_gold00.col"
-
-	paletteDataAnimationClockTower00:
-		dw $0001                             ;86F3B6|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTowerB00.col"
-
-	paletteDataAnimationClockTower01:
-		dw $0001                             ;86F3BA|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTowerB01.col"
-
-	paletteDataAnimationClockTower02:
-		dw $0001                             ;86F3BE|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTowerB02.col"
-
-	paletteDataAnimationClockTower03:
-		dw $0003                             ;86F3C2|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTowerB03.col"
-
-	paletteDataAnimationClockTower04:
-		dw $0003                             ;86F3C8|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTowerB04.col"
-
-	paletteDataAnimationClockTower05:
-		dw $0003                             ;86F3CE|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTowerB05.col"
-
-	paletteDataTilesStagel09_zapfBatQuater:
-		dw $00DF                             ;86F3D4|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Stage9_zapfBatQuater.col"
-
-	paletteDataSpriteStagel09_zapfBatQuater00:
-		dw $001F                             ;86F476|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_Stage9_zapfBatQuater00.col"
-
-	paletteDataAnimationXX00:
-		dw $0003                             ;86F498|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_9_GoldTwinkel00.col"
-
-	paletteDataAnimationXX01:
-		dw $0003                             ;86F49E|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_9_GoldTwinkel01.col"
-
-	paletteDataAnimationXX02:
-		dw $0003                             ;86F4A4|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_9_GoldTwinkel02.col"
-
-	paletteDataAnimationXX03:
-		dw $001F                             ;86F4AA|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_zapfBat_stones_GFXsuckhole.col"
-
-	paletteDataAnimationXX04:
-		dw $001F                             ;86F4CC|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_zapfBat_A0.col"
-
-	paletteDataAnimationXX05:
-		dw $001F                             ;86F4EE|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_zapfBat_A1.col"
-
-	paletteDataAnimationXX06:
-		dw $001F                             ;86F510|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_zapfBat_A2.col"
-
-	paletteDataAnimationXX07:
-		dw $001F                             ;86F532|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_zapfBat_A3.col"
-
-	paletteDataStagel0A_clockTower:
-		dw $00DF                             ;86F554|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_StageA_clockTower.col"
-
-	paletteDataSpriteStagel0A_clockTower:
-		dw $001F                             ;86F636|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_StageA_clockTower.col"
-
-	paletteDataAnimation00ClockTower00:
-		dw $0013                             ;86F658|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTower00.col"
-
-	paletteDataAnimation00ClockTower01:
-		dw $0013                             ;86F66E|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTower01.col"
-
-	paletteDataAnimation00ClockTower02:
-		dw $0013                             ;86F684|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTower02.col"
-
-	paletteDataTilesStagel0A_mummyQuater:
-		dw $00DF                             ;86F69A|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_StageA_mummyQuater.col"
-
-	paletteDataAnimation00ClockTower03:
-		dw $0005                             ;86F71C|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTower03.col"
-
-	paletteDataAnimation00ClockTower04:
-		dw $0005                             ;86F724|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTower04.col"
-
-	paletteDataAnimation00ClockTower05:
-		dw $0005                             ;86F72C|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTower05.col"
-
-	paletteDataSprtieStagel0A_mummyQuater:
-		dw $001F                             ;86F734|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_StageA_mummyQuater.col"
-
-	paletteDataTilesStagel0B_bridge:
-		dw $00DF                             ;86F756|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_StageB_bridge.col"
-
-	paletteDataSpriteStagel0B_bridge:
-		dw $001F                             ;86F838|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_StageB_bridge.col"
-
-	paletteDataTilesStagel0B_tower:
-		dw $00DF                             ;86F85A|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_StageB_tower.col"
-
-	paletteDataSpriteStagel0B_tower:
-		dw $001F                             ;86F93C|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_StageB_tower.col"
-
-	paletteDataTilesStagel0B_slogra:
-		dw $00DF                             ;86F95E|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_StageB_slogra.col"
-
-	paletteDataSpriteStagel0B_slogra:
-		dw $001F                             ;86FA40|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_StageB_slogra.col"
-
-	paletteDataTilesStagel0B_gaibone:
-		dw $00DF                             ;86FA62|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_StageB_gaibone.col"
-
-	paletteDataTilesStagel0B_death:
-		dw $00DF                             ;86FB44|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_StageB_death.col"
-
-	paletteDataSpriteStagel0B_death:
-		dw $001F                             ;86FC06|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_death_sprite_tourch.col"
-
-	paletteDataSpriteStagel0B_extra_death:
-		dw $001F                             ;86FC28|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_death_tiles_tourch.col"
-
-	paletteDataAnimationXX0f:
-		dw $001F                             ;86FC4A|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_death_tiles_tourch_02.col"
-
-	paletteDataTilesStagel0B_drac:
-		dw $009F                             ;86FC6C|        |      ;
-		incbin "code/gfxData/tiles/lvlPAL_StageB_drac.col"
-
-	paletteDataSpriteStagel0B_drac00:
-		dw $003F                             ;86FD0E|        |      ;
-		incbin "code/gfxData/sprite/bosses/PAL_drac00.col"
-
-	paletteDataSpriteStagel0B_tower00:
-		dw $001F                             ;86FD50|        |      ;
-		incbin "code/gfxData/sprite/spritePAL_StageB_tower00.col"
-  db "FREE SPACE"
-  pad $86ffff
-  
-;	moreSingleColorLoad01:
-;    dw $0001                             ;86DCC0|        |      ;
-;		incbin "code/gfxData/misc/unused/unused_moreSingleColorLoad01.col"
-
-;	paletteDataTileStagel03_cave00:
-;		dw $001F                             ;86E636|        |      ;
-;		incbin "code/gfxData/tiles/lvlPAL_Stage3_cave00.col"
-
-;	paletteDataMain0503:
-;		dw $001F                             ;86D6E4|        |      ; unused?? 
-;		incbin "code/gfxData/misc/unused/unused_paletteDataMain0503.col"
-
-;	paletteDataMain0504:
-;		dw $001F                             ;86D706|        |      ;
-;		incbin "code/gfxData/misc/unused/unused_paletteDataMain0504.col"
-
-;	paletteDataMain0505:
-;		dw $001F                             ;86D728|        |      ;
-;		incbin "code/gfxData/misc/unused/unused_paletteDataMain0505.col"
-
-;	paletteDataMain0506:
-;		dw $001F                             ;86D74A|        |      ;
-;		incbin "code/gfxData/misc/unused/unused_paletteDataMain0506.col"
-
-;	paletteDataMain07:
-;		dw $001F                             ;86D76C|        |      ;
-;		incbin "code/gfxData/misc/unused/unused_paletteDataMain07.col"
-
-;	paletteDataMain0508:
-;		dw $001F                             ;86D78E|        |      ;
-;		incbin "code/gfxData/misc/unused/unused_paletteDataMain0508.col"
-;
-;	paletteDataMain0509:
-;		dw $001F                             ;86D7B0|        |      ;
-;		incbin "code/gfxData/misc/unused/unused_paletteDataMain0509.col"
-;
-;	paletteDataMain0510:
-;		dw $001F                             ;86D7D2|        |      ;
-;		incbin "code/gfxData/misc/unused/unused_paletteDataMain0510.col"
-;
-;	paletteDataMain0511:
-;		dw $001F                             ;86D7F4|        |      ;
-;		incbin "code/gfxData/misc/unused/unused_paletteDataMain0511.col"
-
+    konamiScreenDataPaletteData00:             : dw $001F : incbin "code/gfxData/misc/PAL_konamiScreen00.col"
+    konamiScreenDataPaletteData01:             : dw $001F : incbin "code/gfxData/misc/PAL_konamiScreen01.col"
+    konamiScreenDataPaletteData02:             : dw $001F : incbin "code/gfxData/misc/PAL_konamiScreen02.col"
+    konamiScreenDataPaletteData03:             : dw $001F : incbin "code/gfxData/misc/PAL_konamiScreen03.col"
+    konamiScreenDataPaletteData04:             : dw $001F : incbin "code/gfxData/misc/PAL_konamiScreen04.col"
+    titleScreenPaletteData01:                  : dw $00DF : incbin "code/gfxData/misc/PAL_titleScreen.col"
+    introStoryScreenPaletteData00:             : dw $003F : incbin "code/gfxData/misc/PAL_mapWater00.col":$0040..$0080
+    introStoryScreenPaletteData01:             : dw $0007 : incbin "code/gfxData/misc/PAL_mapWater01_Anim.col"
+    introStoryScreenPaletteData06:             : dw $007F : incbin "code/gfxData/misc/PAL_PW_screenTiles.col"
+    introStoryScreenPaletteData08:             : dw $009F : incbin "code/gfxData/misc/PAL_titleCrittersSprite.col"
+    mainSpritePaletteData:                     : dw $00FF : incbin "code/gfxData/sprite/spritePAL_0_main.col"
+    paletteDataBossDeath_19:                   : dw $005F : incbin "code/gfxData/sprite/bosses/PAL_death.col"
+    mainHUDpaletteData:                        : dw $001D : incbin "code/gfxData/misc/PAL_HUD_FONT.col":$0002..$0020 
+    BGcolorLoadScreens:                        : dw $0001 : incbin "code/gfxData/misc/PAL_BG_color.col"
+    introStoryScreenPaletteData02:             : dw $0007 : incbin "code/gfxData/misc/PAL_mapWater02_Anim.col"
+    introStoryScreenPaletteData03:             : dw $0007 : incbin "code/gfxData/misc/PAL_mapWater03_Anim.col"
+    introStoryScreenPaletteData04:             : dw $0007 : incbin "code/gfxData/misc/PAL_mapWater04_Anim.col"
+    introStoryScreenPaletteData07:             : dw $0003 : incbin "code/gfxData/misc/PAL_PW_screenRED.col"
+    titleScreenThunderPAL:                     : dw $017F : incbin "code/gfxData/misc/PAL_titleScreenThunder.col"
+    introStoryScreenPaletteData10:             : dw $001F : incbin "code/gfxData/misc/PAL_nameScreenFlame.col"
+    introStoryScreenPaletteData11:             : dw $005F : incbin "code/gfxData/misc/PAL_nameScreenTiles.col"
+    introStoryScreenPaletteData12:             : dw $001F : incbin "code/gfxData/misc/PAL_ScreenFlame.col"		
+    introStoryScreenPaletteData13:             : dw $013F : incbin "code/gfxData/misc/PAL_introScreenWhip.col"
+    introStoryScreenPaletteData14:             : dw $003F : incbin "code/gfxData/misc/PAL_mapScreenBorders.col"
+    introStoryScreenPaletteData15:             : dw $007F : incbin "code/gfxData/misc/PAL_map_2_tiles.col":$00a0..$0120
+    introStoryScreenPaletteData16:             : dw $00BF : incbin "code/gfxData/misc/PAL_mapLogo.col"  
+    introStoryScreenPaletteData17:             : dw $00FF : incbin "code/gfxData/misc/PAL_introGraveAnim_17.col"
+    introAnimNight_17:                                    : incbin "code/gfxData/misc/PAL_introGraveAnimNight_17.col"
+    introStoryScreenPaletteData18:             : dw $003F : incbin "code/gfxData/misc/PAL_introGraveStart.col"
+    introStoryScreenPaletteData19:             : db $7B
+    introPalettAnimTrickery:                   : db $00   : incbin "code/gfxData/misc/PAL_introGraveAnim_19.col"
+    introAnimNight_19:                                    : incbin "code/gfxData/misc/PAL_introGraveAnimNight_19.col"
+    paletteDataSpriteStagel09_gold01:          : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage9_gold01.col"
+    morePaletteData00:                         : dw $017F : incbin "code/gfxData/misc/PAL_endingTiles.col"
+    paletteDataMain0500:                       : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_koranot_00.col"
+    paletteDataMain0501:                       : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_koranot_01.col"
+    paletteDataMain0502:                       : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_koranot_02.col"
+    paletteDataMain0512:                       : dw $003F : incbin "code/gfxData/sprite/bosses/PAL_dancer.col"
+    paletteDataBossRowdin0513:                 : dw $003F : incbin "code/gfxData/sprite/bosses/PAL_rowdin.col"
+    paletteDataMain0514:                       : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_zapfBat_00.col"
+    paletteDataMain0515:                       : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_zapfBat_01.col"
+    morePaletteBossGetHitColor01:              : dw $003F : incbin "code/gfxData/sprite/bosses/bossGetHitColor01.col"
+    morePaletteData02:                         : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_medusa_01.col"
+    morePaletteData03:                         : dw $005F : incbin "code/gfxData/sprite/bosses/PAL_medusa_02.col"
+    morePaletteData04:                         : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_medusa_00.col"
+    morePaletteData05:                         : dw $005F : incbin "code/gfxData/sprite/bosses/PAL_viper.col"
+    morePaletteData06:                         : dw $005F : incbin "code/gfxData/sprite/bosses/PAL_puwexil_00.col"
+    morePaletteData07:                         : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_puwexil_01.col"
+    morePaletteData08:                         : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_frank_bottle_00.col"
+    morePaletteData09:                         : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_frank_bottle_01.col"
+    morePaletteData10:                         : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_frank.col"
+    morePaletteData11:                         : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_frank_bottle_02.col"
+    morePaletteData12:                         : dw $005F : incbin "code/gfxData/sprite/bosses/PAL_gaibone_00.col"
+    morePaletteData13:                         : dw $005F : incbin "code/gfxData/sprite/bosses/PAL_gaibone_01.col"
+    morePaletteData14:                         : dw $005F : incbin "code/gfxData/sprite/bosses/PAL_slogra_00.col"
+    moreSingleColorLoad00:                     : dw $0001 : incbin "code/gfxData/sprite/bosses/PAL_slogra_singlCo_00.col"
+    morePaletteData15:                         : dw $005F : incbin "code/gfxData/sprite/bosses/PAL_slogra_01.col"
+    morePaletteData16:                         : dw $005F : incbin "code/gfxData/sprite/bosses/PAL_grakul.col"
+    morePaletteData17:                         : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_mummy_00.col"
+    morePaletteData18:                         : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_mummy_01.col"
+    moreSingleColorLoad02:                     : dw $0001 : incbin "code/gfxData/sprite/bosses/PAL_death_singlCo_00.col"
+    moreSingleColorLoad03:                     : dw $0003 : incbin "code/gfxData/sprite/bosses/PAL_death_singlCo_01.col"
+    paletteDataSpriteStagel0B_drac01:          : dw $003F : incbin "code/gfxData/sprite/bosses/PAL_drac01.col"
+    paletteDataAnimationXX08:                  : dw $0001 : incbin "code/gfxData/sprite/bosses/PAL_drac_A0.col"
+    paletteDataSpriteStagel05_castlEntrance:   : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage5_castlEntrance.col"
+    paletteDataStage1Beginning:                : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_stage1_entrance.col"
+    paletteDataSpriteStage1Beginning:          : dw $003F : incbin "code/gfxData/sprite/spritePAL_0.col"
+    paletteDataTilesStagel01_Garden:           : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage1_Garden.col"
+    paletteDataSpriteStagel01_Garden:          : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage1_Garden.col"
+    paletteDataAnimationStagel01_Garden00:     : dw $0003 : incbin "code/gfxData/tiles/lvlPAL_Anim_1_Garden00.col"
+    paletteDataAnimationStagel01_Garden01:     : dw $0003 : incbin "code/gfxData/tiles/lvlPAL_Anim_1_Garden01.col"
+    paletteDataTilesStagel01_Castle:		       : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage1_Castle.col"
+    paletteDataSpriteStagel01_Castle:          : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage1_Castle.col"
+    paletteDataAnimationStagel01_Castle00:     : dw $0005 : incbin "code/gfxData/tiles/lvlPAL_Anim_1_Castle00.col"
+    paletteDataAnimationStagel01_Castle01:     : dw $0005 : incbin "code/gfxData/tiles/lvlPAL_Anim_1_Castle01.col"
+    paletteDataAnimationStagel01_Castle02:     : dw $0005 : incbin "code/gfxData/tiles/lvlPAL_Anim_1_Castle02.col"
+    paletteDataTilesStagel01_Stable:           : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage1_Stable.col"
+    paletteDataSpriteTilesStagel01_Stable:     : dw $003F : incbin "code/gfxData/sprite/spritePAL_Stage1_Stable.col"
+    paletteDataTilesStagel02_graveyard:        : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage2_graveyard.col"
+    paletteDataSpriteStagel02_graveyard:       : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage2_graveyard.col"
+    paletteDataTilesStagel02_swamp00:          : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage2_swamp00.col"
+    paletteDataSpriteStagel02_swamp:           : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage2_swamp.col"
+    paletteDataAnimationStagel02_Swamp00:      : dw $000B : incbin "code/gfxData/tiles/lvlPAL_Anim_2_Swamp00.col"
+    paletteDataAnimationStagel02_Swamp01:      : dw $000B : incbin "code/gfxData/tiles/lvlPAL_Anim_2_Swamp01.col"
+    paletteDataAnimationStagel02_Swamp02:      : dw $000B : incbin "code/gfxData/tiles/lvlPAL_Anim_2_Swamp02.col"
+    paletteDataAnimationStagel02_Swamp03:      : dw $000B : incbin "code/gfxData/tiles/lvlPAL_Anim_2_Swamp03.col"
+    paletteDataAnimationStagel02_Swamp04:      : dw $000B : incbin "code/gfxData/tiles/lvlPAL_Anim_2_Swamp04.col"
+    paletteDataAnimationStagel02_Swamp05:      : dw $000B : incbin "code/gfxData/tiles/lvlPAL_Anim_2_Swamp05.col"
+    paletteDataTilesStagel02_waterSlide00:     : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage2_waterSlide00.col"
+    paletteDataAnimationWaterSlide00:          : dw $000B : incbin "code/gfxData/tiles/lvlPAL_Anim_2_WaterSlide00.col"
+    paletteDataAnimationWaterSlide01:          : dw $000B : incbin "code/gfxData/tiles/lvlPAL_Anim_2_WaterSlide01.col"
+    paletteDataAnimationWaterSlide02:          : dw $000B : incbin "code/gfxData/tiles/lvlPAL_Anim_2_WaterSlide02.col"
+    paletteDataAnimationWaterSlide03:          : dw $000B : incbin "code/gfxData/tiles/lvlPAL_Anim_2_WaterSlide03.col"
+    paletteDataAnimationWaterSlide04:          : dw $000B : incbin "code/gfxData/tiles/lvlPAL_Anim_2_WaterSlide04.col"
+    paletteDataAnimationWaterSlide05:          : dw $000B : incbin "code/gfxData/tiles/lvlPAL_Anim_2_WaterSlide05.col"
+    paletteDataAnimationWaterSlide10:          : dw $0003 : incbin "code/gfxData/tiles/lvlPAL_Anim_2_WaterSlide10.col"
+    paletteDataAnimationWaterSlide11:          : dw $0003 : incbin "code/gfxData/tiles/lvlPAL_Anim_2_WaterSlide11.col"
+    paletteDataSpriteStagel02_waterSlide:      : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage2_waterSlide.col"
+    paletteDataTilesStagel03_cave:             : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage3_cave.col"
+    paletteDataSpriteStagel03_cave00:          : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage3_cave00.col"
+    paletteDataTilesStagel03_waterfall:        : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage3_waterfall.col"
+    paletteDataSpritesStagel03_waterfall:      : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage3_waterfall.col"
+    paletteDataAnimationWaterfall00:           : dw $0009 : incbin "code/gfxData/tiles/lvlPAL_Anim_3_waterFall_00.col"
+    paletteDataAnimationWaterfal01:            : dw $0009 : incbin "code/gfxData/tiles/lvlPAL_Anim_3_waterFall_01.col"
+    paletteDataTilesStagel03_aquaduct:         : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage3_aquaduct.col"
+    paletteDataSpriteStagel03_aquaduct:        : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage3_aquaduct.col"
+    paletteDataAnimationAquaduct00:            : dw $0009 : incbin "code/gfxData/tiles/lvlPAL_Anim_3_Aquaduct00.col"
+    paletteDataAnimationAquaduct01:            : dw $0009 : incbin "code/gfxData/tiles/lvlPAL_Anim_3_Aquaduct01.col"
+    paletteDataAnimationAquaduct02:            : dw $0009 : incbin "code/gfxData/tiles/lvlPAL_Anim_3_Aquaduct02.col"
+    paletteDataAnimationAquaduct03:            : dw $0009 : incbin "code/gfxData/tiles/lvlPAL_Anim_3_Aquaduct03.col"
+    paletteDataAnimationAquaduct04:            : dw $0009 : incbin "code/gfxData/tiles/lvlPAL_Anim_3_Aquaduct04.col"
+    paletteDataTilesStagel04_SkullTower:       : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage4_SkullTower.col"
+    paletteDataSpriteStagel04_SkullTower:      : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage4_SkullTower.col"
+    paletteDataAnimationSkullTower00:          : dw $0001 : incbin "code/gfxData/tiles/lvlPAL_Anim_4_SkullTower00.col"
+    paletteDataTilesStagel04_RotatingRoom:     : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage4_RotatingRoom.col"
+    paletteDataSprtieStagel04_RotatingRoom:    : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage4_RotatingRoom.col"
+    paletteDataTilesStagel04_washingmachine:   : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage4_washingmachine.col"
+    paletteDataSpriteStagel04_washingmachine:  : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage4_washingmachine.col"
+    paletteDataTilesStagel04_koranotQuater:    : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage4_koranotQuater.col"
+    paletteDataSprtieStagel04_koranotQuater:   : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage4_koranotQuater.col"
+    paletteDataTilesStagel05_blueGune:         : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage5_blueGune.col"
+    paletteDataAnimationBlueGune:              : dw $0005 : incbin "code/gfxData/tiles/lvlPAL_Anim_5_BlueGune.col"
+    paletteDataTilesStagel05_castlEntrance:    : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage5_castlEntrance.col"
+    paletteDataAnimationCastleEntrance:        : dw $0001 : incbin "code/gfxData/tiles/lvlPAL_Anim_6_CastleEntrance.col"
+    paletteDataTilesStagel06_castleEntrance:   : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage6_castleEntrance.col"
+    paletteDataTilesStagel06_chandelire:       : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage6_chandelire.col"
+    paletteDataSpriteStagel06_chandelire:      : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage6_chandelire.col"
+    paletteDataAnimationChandelires:           : dw $0001 : incbin "code/gfxData/tiles/lvlPAL_Anim_6_Chandelires.col"
+    paletteDataTilesStagel06_middle:           : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage6_middle.col"
+    paletteDataSpritesStagel06_middle:         : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage6_middle.col"
+    paletteDataAnimationCastleMiddle:          : dw $0003 : incbin "code/gfxData/tiles/lvlPAL_Anim_6_CastleMiddle.col"
+    paletteDataTilesStagel06_danceQuater:      : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage6_danceQuater.col"
+    paletteDataAnimationLiberarry00:           : dw $0005 : incbin "code/gfxData/tiles/lvlPAL_Anim_7_Liberarry00.col"
+    paletteDataAnimationLiberarry01:           : dw $0005 : incbin "code/gfxData/tiles/lvlPAL_Anim_7_Liberarry01.col"
+    paletteDataTilesStagel07_liberarry:        : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage7_liberarry.col"
+    paletteDataSpriteStagel07_liberarry:       : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage7_liberarry.col"
+    paletteDataAnimationDungeon00:             : dw $0003 : incbin "code/gfxData/tiles/lvlPAL_Anim_8_Dungeon00.col"
+    paletteDataTilesStagel08_dungeon:          : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage8_dungeon1.col"
+    paletteDataSpriteStagel08_dungeon:         : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage8_dungeon2.col"
+    paletteDataAnimationDungeon01:             : dw $0001 : incbin "code/gfxData/tiles/lvlPAL_Anim_8_Dungeon01.col"
+    paletteDataTilesStage08_dungeon:           : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage8_dungeon.col"
+    paletteDataAnimationGold00:                : dw $0005 : incbin "code/gfxData/tiles/lvlPAL_Anim_9_Gold00.col"
+    paletteDataAnimationGold01:                : dw $0005 : incbin "code/gfxData/tiles/lvlPAL_Anim_9_Gold01.col"
+    paletteDataAnimationGold02:                : dw $0005 : incbin "code/gfxData/tiles/lvlPAL_Anim_9_Gold02.col"
+    paletteDataSpriteStage08_dungeon:          : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage8_dungeon.col"
+    paletteDataTilesStagel08_frankQuater:      : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage8_frankQuater.col"
+    paletteDataSpriteStagel08_frankQuater:     : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage8_frankQuater.col"
+    paletteDataTilesStagel09_gold:             : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage9_gold.col"
+    paletteDataSpriteStagel09_gold00:          : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage9_gold00.col"
+    paletteDataAnimationClockTower00:          : dw $0001 : incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTowerB00.col"
+    paletteDataAnimationClockTower01:          : dw $0001 : incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTowerB01.col"
+    paletteDataAnimationClockTower02:          : dw $0001 : incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTowerB02.col"
+    paletteDataAnimationClockTower03:          : dw $0003 : incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTowerB03.col"
+    paletteDataAnimationClockTower04:          : dw $0003 : incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTowerB04.col"
+    paletteDataAnimationClockTower05:          : dw $0003 : incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTowerB05.col"
+    paletteDataTilesStagel09_zapfBatQuater:    : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_Stage9_zapfBatQuater.col"
+    paletteDataSpriteStagel09_zapfBatQuater00: : dw $001F : incbin "code/gfxData/sprite/spritePAL_Stage9_zapfBatQuater00.col"
+    paletteDataAnimationXX00:                  : dw $0003 : incbin "code/gfxData/tiles/lvlPAL_Anim_9_GoldTwinkel00.col"
+    paletteDataAnimationXX01:                  : dw $0003 : incbin "code/gfxData/tiles/lvlPAL_Anim_9_GoldTwinkel01.col"
+    paletteDataAnimationXX02:                  : dw $0003 : incbin "code/gfxData/tiles/lvlPAL_Anim_9_GoldTwinkel02.col"
+    paletteDataAnimationXX03:                  : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_zapfBat_stones_GFXsuckhole.col"
+    paletteDataAnimationXX04:                  : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_zapfBat_A0.col"
+    paletteDataAnimationXX05:                  : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_zapfBat_A1.col"
+    paletteDataAnimationXX06:                  : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_zapfBat_A2.col"
+    paletteDataAnimationXX07:                  : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_zapfBat_A3.col"
+    paletteDataStagel0A_clockTower:            : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_StageA_clockTower.col"
+    paletteDataSpriteStagel0A_clockTower:      : dw $001F : incbin "code/gfxData/sprite/spritePAL_StageA_clockTower.col"
+    paletteDataAnimation00ClockTower00:        : dw $0013 : incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTower00.col"
+    paletteDataAnimation00ClockTower01:        : dw $0013 : incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTower01.col"
+    paletteDataAnimation00ClockTower02:        : dw $0013 : incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTower02.col"
+    paletteDataTilesStagel0A_mummyQuater:      : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_StageA_mummyQuater.col"
+    paletteDataAnimation00ClockTower03:        : dw $0005 : incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTower03.col"
+    paletteDataAnimation00ClockTower04:        : dw $0005 : incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTower04.col"
+    paletteDataAnimation00ClockTower05:        : dw $0005 : incbin "code/gfxData/tiles/lvlPAL_Anim_A_ClockTower05.col"
+    paletteDataSprtieStagel0A_mummyQuater:     : dw $001F : incbin "code/gfxData/sprite/spritePAL_StageA_mummyQuater.col"
+    paletteDataTilesStagel0B_bridge:           : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_StageB_bridge.col"
+    paletteDataSpriteStagel0B_bridge:          : dw $001F : incbin "code/gfxData/sprite/spritePAL_StageB_bridge.col"
+    paletteDataTilesStagel0B_tower:            : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_StageB_tower.col"
+    paletteDataSpriteStagel0B_tower:           : dw $001F : incbin "code/gfxData/sprite/spritePAL_StageB_tower.col"
+    paletteDataTilesStagel0B_slogra:           : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_StageB_slogra.col"
+    paletteDataSpriteStagel0B_slogra:          : dw $001F : incbin "code/gfxData/sprite/spritePAL_StageB_slogra.col"
+    paletteDataTilesStagel0B_gaibone:          : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_StageB_gaibone.col"
+    paletteDataTilesStagel0B_death:            : dw $00DF : incbin "code/gfxData/tiles/lvlPAL_StageB_death.col"
+    paletteDataSpriteStagel0B_death:           : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_death_sprite_tourch.col"
+    paletteDataSpriteStagel0B_extra_death:     : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_death_tiles_tourch.col"
+    paletteDataAnimationXX0f:                  : dw $001F : incbin "code/gfxData/sprite/bosses/PAL_death_tiles_tourch_02.col"
+    paletteDataTilesStagel0B_drac:             : dw $009F : incbin "code/gfxData/tiles/lvlPAL_StageB_drac.col"
+    paletteDataSpriteStagel0B_drac00:          : dw $003F : incbin "code/gfxData/sprite/bosses/PAL_drac00.col"
+    paletteDataSpriteStagel0B_tower00:         : dw $001F : incbin "code/gfxData/sprite/spritePAL_StageB_tower00.col"
+    
+    db "FREE SPACE"
+    pad $86ffff  
 }
 
 

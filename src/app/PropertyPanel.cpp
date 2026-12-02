@@ -34,7 +34,7 @@ namespace {
         char asarPatchPath[MAX_PATH] = {};
         std::string asarPatchStatus;
     };
-    
+
     static PropertyUiState g_propertyState;
     
     // data tables level
@@ -47,13 +47,11 @@ namespace {
     static constexpr unsigned LEVEL_PALETTE_ANIMATION_POINTER_BASE = 0x86946f;
     static constexpr unsigned LEVEL_TIMER = 0x85BCF8;
     static constexpr unsigned LEVEL_DAMAGE_BUFF = 0x81A88F;
-    static constexpr unsigned LEVEL_MUSIK = 0x8097C3;
     static constexpr unsigned LEVEL_CONTINUE = 0x81FBAC;
     static constexpr unsigned LEVEL_LOAD_DIRECTION = 0x80D8A3; 
     static constexpr unsigned LEVEL_ALWAYS_3SCRL = 0x85BD80;
 
     // data tables event   
-    static constexpr unsigned SECOND_QUEST_DAMAGE = 0x80D3FF;
     static constexpr unsigned SUBWEAPON_DAMAGE_BASE = 0x81A6F8;
     static constexpr unsigned SUBWEAPON_COST_BASE = 0x819255;
     static constexpr unsigned EVENT_BREAKABLE_WALL_ITEM_BASE = 0x81A81A;
@@ -70,6 +68,10 @@ namespace {
     static constexpr unsigned RING_CONVEYOR_X = 0x81FCBE;
     static constexpr unsigned RING_CONVEYOR_Y = 0x81FCC0;
 
+
+    static constexpr unsigned LEVEL_MUSIK = 0x8097C3;
+    static constexpr unsigned LEVEL_MUSIK_EXP = 0x80D8E7;
+    static constexpr unsigned SECOND_QUEST_DAMAGE = 0x80D3FF;
 
     // expansion 
     static constexpr unsigned EXP_LEVEL_TRANSIT = 0xA0C000;         // AA BB    AA = level BB = checkpoint. 8 Enteries
@@ -1908,7 +1910,7 @@ namespace {
 
             if (event->eventId == 0x2F) {
                 if (ImGui::CollapsingHeader("Choose Droped Item ID", ImGuiTreeNodeFlags_DefaultOpen)) {
-                   DrawNumberProperty(state, "Breakable Wall Item", 1, { EVENT_BREAKABLE_WALL_ITEM_BASE + ((event->eventSubId) & 0x0F) });
+                   DrawNumberProperty(state, "Breakable Wall Item", 1, { EVENT_BREAKABLE_WALL_ITEM_BASE + ((event->eventSubId) & 0x1F) });
                     
                 }
             }
@@ -2172,7 +2174,7 @@ namespace {
             ComboRow("Subweapon", g_propertyState.subweapon, { "Knife", "Axe", "Holy Water", "Cross", "Stop Watch" });
             DrawNumberProperty(state, "Subweapon damage", 2, { SUBWEAPON_DAMAGE_BASE + 2 * (static_cast<unsigned>(g_propertyState.subweapon) + 1) }); 
             DrawNumberProperty(state, "Subweapon Cost", 2, { SUBWEAPON_COST_BASE + 2 * (static_cast<unsigned>(g_propertyState.subweapon) + 1) }); 
-            DrawNumberProperty(state, "Second Quest", 2, { SECOND_QUEST_DAMAGE });
+        //    DrawNumberProperty(state, "Second Quest", 2, { SECOND_QUEST_DAMAGE });
             ImGui::Separator();
             ComboRow("Whip", g_propertyState.whip, { "Leather", "Chain0", "Chain1" });            
             DrawNumberProperty(state, "Whip length", 2, { 0x819261 + 2 * whip });
@@ -2180,37 +2182,37 @@ namespace {
             DrawNumberProperty(state, "Whip partial damage", 2, { 0x81A6EC + 4 * whip + 2 });
             ImGui::Separator();
             
-            //        DrawKnifePlatformPickupProperty(state);   // function is moved to ..bkp/trash.txt and the top line is dublicated and documented out here
-            //        DrawAxeBlockBreakerProperty(state);
+        //        DrawKnifePlatformPickupProperty(state);                   // function is moved to ..bkp/trash.txt and the top line is dublicated and documented out here
+        //        DrawAxeBlockBreakerProperty(state);
     
-            static const std::vector<MovementProperty> movements = {
-                { "Walking Right", { 0x80A665 }, 0x80A65F, false, true },
-                { "Walking Left", { 0x80A67E }, 0x80A678, true, true },
-                { "Jumping Right", { 0x80A90B, 0x80A910 }, 0x80A916, false, true },
-                { "Jumping Left", { 0x80A93C, 0x80A941 }, 0x80A947, true, true },
-                { "Crouching Right", { 0x80A705 }, 0x80A6FF, false, true },
-                { "Crouching Left", { 0x80A716 }, 0x80A710, true, true },
-                { "Climbing Right", { 0x80A8C8 }, 0x80A8C2, false, true },
-                { "Climbing Left", { 0x80A8A6 }, 0x80A8A0, true, true },
-                { "Gravity", {}, 0x80A73E, false, false },
-            };
-            std::vector<std::string> movementNames;
-            movementNames.reserve(movements.size());
-            for (const MovementProperty& movement : movements) {
-                movementNames.emplace_back(movement.name);
-            }
-            ComboRow("Movement", g_propertyState.movement, movementNames);
-            if (g_propertyState.movement < 0 || g_propertyState.movement >= static_cast<int>(movements.size())) {
-                g_propertyState.movement = 0;
-            }
-            const MovementProperty& movement = movements[static_cast<size_t>(g_propertyState.movement)];
-            if (movement.inverted) {
-                DrawInvertedNumberProperty(state, "Move pixels", movement.pixelAddresses, movement.hasPixels);
-                DrawInvertedNumberProperty(state, "Move subpixels", { movement.subpixelAddress });
-            } else {
-                DrawNumberProperty(state, "Move pixels", 2, movement.pixelAddresses, movement.hasPixels);
-                DrawNumberProperty(state, "Move subpixels", 2, { movement.subpixelAddress });
-            }
+        //   static const std::vector<MovementProperty> movements = {       // code is moved and should be edited there 
+        //       { "Walking Right", { 0x80A665 }, 0x80A65F, false, true },
+        //       { "Walking Left", { 0x80A67E }, 0x80A678, true, true },
+        //       { "Jumping Right", { 0x80A90B, 0x80A910 }, 0x80A916, false, true },
+        //       { "Jumping Left", { 0x80A93C, 0x80A941 }, 0x80A947, true, true },
+        //       { "Crouching Right", { 0x80A705 }, 0x80A6FF, false, true },
+        //       { "Crouching Left", { 0x80A716 }, 0x80A710, true, true },
+        //       { "Climbing Right", { 0x80A8C8 }, 0x80A8C2, false, true },
+        //       { "Climbing Left", { 0x80A8A6 }, 0x80A8A0, true, true },
+        //       { "Gravity", {}, 0x80A73E, false, false },
+        //   };
+        //   std::vector<std::string> movementNames;
+        //   movementNames.reserve(movements.size());
+        //   for (const MovementProperty& movement : movements) {
+        //       movementNames.emplace_back(movement.name);
+        //   }
+        //   ComboRow("Movement", g_propertyState.movement, movementNames);
+        //   if (g_propertyState.movement < 0 || g_propertyState.movement >= static_cast<int>(movements.size())) {
+        //       g_propertyState.movement = 0;
+        //   }
+        //   const MovementProperty& movement = movements[static_cast<size_t>(g_propertyState.movement)];
+        //   if (movement.inverted) {
+        //       DrawInvertedNumberProperty(state, "Move pixels", movement.pixelAddresses, movement.hasPixels);
+        //       DrawInvertedNumberProperty(state, "Move subpixels", { movement.subpixelAddress });
+        //   } else {
+        //       DrawNumberProperty(state, "Move pixels", 2, movement.pixelAddresses, movement.hasPixels);
+        //       DrawNumberProperty(state, "Move subpixels", 2, { movement.subpixelAddress });
+        //   }
         }
     }
 
@@ -2222,7 +2224,9 @@ namespace {
            // int timerValue = SNESCore::snes2pc(0x85BCF8) * state.level + 2;
            // ImGui::Text("Timer %x", (timerValue) & 0x0FFFu);
 
-            DrawNumberProperty(state, "Music", 1, { LevelAddress(LEVEL_MUSIK, state) });
+            const unsigned musicAddress = state.session.IsExpandedRom() ? LEVEL_MUSIK_EXP : LEVEL_MUSIK;
+            
+            DrawNumberProperty(state, "Music", 1, { LevelAddress(musicAddress, state) });
             DrawNumberProperty(state, "Continue level", 1, { LevelAddress(LEVEL_CONTINUE, state) });
             DrawNumberProperty(state, "Level Type", 2, { LevelAddress(LEVEL_TYPE, state, 2) });   // FIXME ComboBox describe pluse level reload! Check if loadMOD7 rooms break rom!
             DrawNumberProperty(state, "Timer", 2, { LevelAddress(LEVEL_TIMER, state, 2) });       // FIXME This is already decimal in the rom 

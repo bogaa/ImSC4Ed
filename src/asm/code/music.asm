@@ -195,8 +195,11 @@ org $81B5F9
 }
 
 check bankcross off
+pushtable
+cleartable    ; make label searchable with ascii in rom 
 
 if !expandMusicTracks == 1 
+
 
 ; org $F0DD7D         ; clean music 
 ; pad $F3A57D
@@ -609,4 +612,5 @@ org $FBCF3D
 
 endif
 
+pulltable 
 check bankcross full

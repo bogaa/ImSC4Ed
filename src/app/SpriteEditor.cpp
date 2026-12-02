@@ -63,56 +63,214 @@ namespace {
     static constexpr unsigned EV_SPRITE_SLOT_COUNT = 0x81AA80;        // FF no sprite load  
     static constexpr unsigned SPRITE_IDENTIFIER = 0x81A900;
     
-
     //player 
-    constexpr unsigned kSimonFrameTable = 0x848246;
-    constexpr int kFrameCount = 115;
+    constexpr unsigned kSimonFrameTable = 0x89E040;     // 0x848246; vanilla
+    constexpr int kFrameCount = 0xC0;                   // 115;
     constexpr int kSlotsPerFrame = 8;
-    constexpr int kCharacterTileCount = 448;
+    constexpr int kCharacterTileCount = 512;            // 448    
     constexpr int kSheetColumns = 8;
     constexpr int kSheetRows = kCharacterTileCount / kSheetColumns;
-    constexpr unsigned kIndependentLayoutHeader = 0xFE8F20;
-    constexpr unsigned kIndependentLayoutHookRoutine = 0xFE8F30;
-    constexpr unsigned kIndependentLayoutPointerTable = 0xFE8F70;
-    constexpr unsigned kIndependentLayoutRecords = 0xFE9060;
-    constexpr unsigned kIndependentLayoutRecordSize = 1 + kSlotsPerFrame * 4;
-    constexpr unsigned kSpriteRendererHook = 0x808E58;
-    constexpr std::array<unsigned char, 8> kIndependentLayoutMagic = { 'S', 'C', '4', 'P', 'C', 'X', 'Y', '1' };
-
+    
     int g_selectedFrame = 0;
     int g_selectedSlot = 0;
     int g_characterPalette = 0;
     int g_sheetZoom = 1;
     bool g_scrollSheetToSelection = true;
-    std::string g_layoutStatus;
 
     constexpr std::array<const char*, kFrameCount> kFrameNames = {
-        "Simon Walk 1", "Simon Walk 2", "Simon Walk 3", "Simon Walk 4", "Simon Walk 5", "Simon Walk 6",
-        "Crouch 1", "Crouch 2", "Crouch 3", "Crouch 4", "Crouch 5", "Crouch 6",
-        "Whip Windup 1", "Whip Windup 2", "Whip", "Whip Diagonal Up Windup", "Whip Diagonal Up", "Whip Up",
-        "Air Whip Down Windup 1", "Air Whip Down Windup 2", "Air Whip Down", "Air Whip Diagonal Down",
-        "Limp Down", "Limp Diagonal Down", "Limp Right", "Limp Diagonal Up", "Limp Up",
-        "Whip Crouch Windup 1", "Whip Crouch Windup 2", "Whip Crouch",
-        "Limp Crouch Down", "Limp Crouch Diagonal Down", "Limp Crouch Right", "Limp Crouch Diagonal Up", "Limp Crouch Up",
-        "Swing Right", "Swing Right Down", "Swing Down", "Swing Left Down", "Swing Left",
-        "Stair Up 1", "Stair Up 2", "Stair Up 3", "Stair Up 4", "Stair Up 5", "Stair Up 6",
-        "Stair Down 1", "Stair Down 2", "Stair Down 3", "Stair Down 4", "Stair Down 5", "Stair Down 6",
-        "Stairs Up Whip Windup 1", "Stairs Up Whip Windup 2", "Stairs Up Whip",
-        "Stairs Down Whip Windup 1", "Stairs Down Whip Windup 2", "Stairs Down Whip",
-        "Stairs Up Diagonal Windup 1", "Stairs Up Diagonal Up", "Stairs Up Whip Up",
-        "Stairs Down Diagonal Windup 1", "Stairs Down Diagonal Windup 2", "Stairs Down Whip Diagonal",
-        "Stairs Up Limp Down", "Stairs Up Limp Diagonal Down", "Stairs Up Limp Right", "Stairs Up Limp Diagonal Up", "Stairs Up Limp Up",
-        "Stairs Down Limp Up", "Stairs Down Limp Diagonal Up", "Stairs Down Limp Right", "Stairs Down Limp Diagonal Down", "Stairs Down Limp Down",
-        "Air Whip Windup 1", "Air Whip Windup 2", "Air Whip Up", "Hurt", "Death 1", "Death 2", "Death 3",
-        "Swing Right Throw 1", "Swing Right Throw 2", "Swing Right Throw 3",
-        "Swing Right Down Throw 1", "Swing Right Down Throw 2", "Swing Right Down Throw 3",
-        "Swing Down Throw 1", "Swing Down Throw 2", "Swing Down Throw 3",
-        "Swing Left Down Throw 1", "Swing Left Down Throw 2", "Swing Left Down Throw 3",
-        "Swing Left Throw 1", "Swing Left Throw 2", "Swing Left Throw 3",
-        "Limp Idle", "Limp Crouch Idle", "Stairs Up Limp Idle", "Stairs Down Limp Idle",
-        "Air", "Air Windup", "Air Whip", "Air Limp Down", "Air Limp Diagonal Down", "Air Limp Forward", "Air Limp Diagonal Up", "Air Limp Up",
-        "Air Whip Diagonal Up", "Air Whip Up 2", "Air Whip Up Windup 1", "Air Whip Diagonal Up Windup 2", "Air Limp Idle",
-        "Idle", "Idle Near Hole"
+        "01 Simon Walk 1",
+        "02 Simon Walk 2",
+        "03 Simon Walk 3",
+        "04 Simon Walk 4",
+        "05 Simon Walk 5",
+        "06 Simon Walk 6",
+        "07 Crouch 1",
+        "08 Crouch 2",
+        "09 Crouch 3",
+        "0A Crouch 4",
+        "0B Crouch 5",
+        "0C Crouch 6",
+        "0D Whip Windup 1",
+        "0E Whip Windup 2",
+        "0F Whip",
+        "10 Whip Diagonal Up Windup",
+        "11 Whip Diagonal Up",
+        "12 Whip Up",
+        "13 Air Whip Down Windup 1",
+        "14 Air Whip Down Windup 2",
+        "15 Air Whip Down",
+        "16 Air Whip Diagonal Down",
+        "17 Limp Down",
+        "18 Limp Diagonal Down",
+        "19 Limp Right",
+        "1A Limp Diagonal Up",
+        "1B Limp Up",
+        "1C Whip Crouch Windup 1",
+        "1D Whip Crouch Windup 2",
+        "1E Whip Crouch",
+        "1F Limp Crouch Down",
+        "20 Limp Crouch Diagonal Down",
+        "21 Limp Crouch Right",
+        "22 Limp Crouch Diagonal Up",
+        "23 Limp Crouch Up",
+        "24 Swing Right",
+        "25 Swing Right Down",
+        "26 Swing Down",
+        "27 Swing Left Down",
+        "28 Swing Left",
+        "29 Stair Up 1",
+        "2A Stair Up 2",
+        "2B Stair Up 3",
+        "2C Stair Up 4",
+        "2D Stair Up 5",
+        "2E Stair Up 6",
+        "2F Stair Down 1",
+        "30 Stair Down 2",
+        "31 Stair Down 3",
+        "32 Stair Down 4",
+        "33 Stair Down 5",
+        "34 Stair Down 6",
+        "35 Stairs Up Whip Windup 1",
+        "36 Stairs Up Whip Windup 2",
+        "37 Stairs Up Whip",
+        "38 Stairs Down Whip Windup 1",
+        "39 Stairs Down Whip Windup 2",
+        "3A Stairs Down Whip",
+        "3B Stairs Up Diagonal Windup 1",
+        "3C Stairs Up Diagonal Up",
+        "3D Stairs Up Whip Up",
+        "3E Stairs Down Diagonal Windup 1",
+        "3F Stairs Down Diagonal Windup 2",
+        "40 Stairs Down Whip Diagonal",
+        "41 Stairs Up Limp Down",
+        "42 Stairs Up Limp Diagonal Down",
+        "43 Stairs Up Limp Right",
+        "44 Stairs Up Limp Diagonal Up",
+        "45 Stairs Up Limp Up",
+        "46 Stairs Down Limp Up",
+        "47 Stairs Down Limp Diagonal Up",
+        "48 Stairs Down Limp Right",
+        "49 Stairs Down Limp Diagonal Down",
+        "4A Stairs Down Limp Down",
+        "4B Air Whip Diagonal Windup",
+        "4C Air Whip Diagonal",
+        "4D Air Whip Up",
+        "4E Hurt",
+        "4F Death 1",
+        "50 Death 2",
+        "51 Death 3",
+        "52 Swing Right Throw 1",
+        "53 Swing Right Throw 2",
+        "54 Swing Right Throw 3",
+        "55 Swing Right Down Throw 1",
+        "56 Swing Right Down Throw 2",
+        "57 Swing Right Down Throw 3",
+        "58 Swing Down Throw 1",
+        "59 Swing Down Throw 2",
+        "5A Swing Down Throw 3",
+        "5B Swing Left Down Throw 1",
+        "5C Swing Left Down Throw 2",
+        "5D Swing Left Down Throw 3",
+        "5E Swing Left Throw 1",
+        "5F Swing Left Throw 2",
+        "60 Swing Left Throw 3",
+        "61 Limp Idle",
+        "62 Limp Crouch Idle",
+        "63 Stairs Up Limp Idle",
+        "64 Stairs Down Limp Idle",
+        "65 Air",
+        "66 Air Windup",
+        "67 Air Whip",
+        "68 Air Limp Down",
+        "69 Air Limp Diagonal Down",
+        "6A Air Limp Forward",
+        "6B Air Limp Diagonal Up",
+        "6C Air Limp Up",
+        "6D Air Whip Diagonal Up",
+        "6E Air Whip Up 2",
+        "6F Air Whip Up Windup 1",
+        "70 Air Whip Diagonal Up Windup 2",
+        "71 Air Limp Idle",
+        "72 Idle",
+        "73 Idle Near Hole",
+        "74 ",
+        "75 ",
+        "76 ",
+        "77 ",
+        "78 ",
+        "79 ",
+        "7A ",
+        "7B ",
+        "7C ",
+        "7D ",
+        "7E ",
+        "7F ",
+        "80 ",
+        "81 ",
+        "82 ",
+        "83 ",
+        "84 ",
+        "85 ",
+        "86 ",
+        "87 ",
+        "88 ",
+        "89 ",
+        "8A ",
+        "8B ",
+        "8C ",
+        "8D ",
+        "8E ",
+        "8F ",
+        "90 ",
+        "91 ",
+        "92 ",
+        "93 ",
+        "94 ",
+        "95 ",
+        "96 ",
+        "97 ",
+        "98 ",
+        "99 ",
+        "9A ",
+        "9B ",
+        "9C ",
+        "9D ",
+        "9E ",
+        "9F ",
+        "A0 ",
+        "A1 ",
+        "A2 ",
+        "A3 ",
+        "A4 ",
+        "A5 ",
+        "A6 ",
+        "A7 ",
+        "A8 ",
+        "A9 ",
+        "AA ",
+        "AB ",
+        "AC ",
+        "AD ",
+        "AE ",
+        "AF ",
+        "B0 ",
+        "B1 ",
+        "B2 ",
+        "B3 ",
+        "B4 ",
+        "B5 ",
+        "B6 ",
+        "B7 ",
+        "B8 ",
+        "B9 ",
+        "BA ",
+        "BB ",
+        "BC ",
+        "BD ",
+        "BE ",
+        "BF ",
+        "C0 "
+
     };
     
     // func player
@@ -181,39 +339,13 @@ namespace {
     }
 
     unsigned OriginalFrameAssemblyAddress(const RomSession& session, int frame)
-    {
-        if (frame >= 35 && frame <= 39) {
-            return 0x840000u | session.ReadRom(0x81909Fu + static_cast<unsigned>(frame - 35) * 2u, 2);
-        }
-        if (frame >= 81 && frame <= 95) {
-            return 0x840000u | session.ReadRom(0x8191A1u + static_cast<unsigned>(frame - 81) * 2u, 2);
-        }
-        return 0x849C25u;
-    }
-
-    bool IndependentLayoutsInstalled(const RomSession& session)
-    {
-        if (!session.IsExpandedRom()) return false;
-        for (size_t i = 0; i < kIndependentLayoutMagic.size(); ++i) {
-            if (session.ReadRom(kIndependentLayoutHeader + static_cast<unsigned>(i), 1) != kIndependentLayoutMagic[i]) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    unsigned IndependentFrameAssemblyAddress(const RomSession& session, int frame)
-    {
-        if (!IndependentLayoutsInstalled(session) || frame < 0 || frame >= kFrameCount) return 0;
-        const unsigned pointer = session.ReadRom(
-            kIndependentLayoutPointerTable + static_cast<unsigned>(frame) * 2u, 2);
-        return pointer ? 0xFE0000u | pointer : 0;
+    {   
+        return 0x840000u | session.ReadRom(0x8AC030 + static_cast<unsigned>(frame) * 2u, 2);
     }
 
     unsigned FrameAssemblyAddress(const RomSession& session, int frame)
     {
-        const unsigned independent = IndependentFrameAssemblyAddress(session, frame);
-        return independent ? independent : OriginalFrameAssemblyAddress(session, frame);
+        return OriginalFrameAssemblyAddress(session, frame);
     }
 
     void WriteBytes(RomSession& session, unsigned address, const unsigned char* bytes, size_t byteCount)
@@ -223,94 +355,6 @@ namespace {
         }
     }
 
-    bool InstallIndependentLayouts(EditorState& state)
-    {
-        if (!state.session.IsExpandedRom()) {
-            g_layoutStatus = "Expand the ROM before enabling independent frame positions.";
-            return false;
-        }
-        if (IndependentLayoutsInstalled(state.session)) return true;
-
-        const unsigned reservedEnd = kIndependentLayoutRecords + kFrameCount * kIndependentLayoutRecordSize;
-        for (unsigned address = kIndependentLayoutHeader; address < reservedEnd; ++address) {
-            const unsigned value = state.session.ReadRom(address, 1);
-            if (value != 0x00u && value != 0xFFu) {
-                g_layoutStatus = "Expanded bank FE is already in use; independent layouts were not installed.";
-                return false;
-            }
-        }
-        if (state.session.ReadRom(kSpriteRendererHook, 1) != 0x86u ||
-            state.session.ReadRom(kSpriteRendererHook + 1, 1) != 0xFCu ||
-            state.session.ReadRom(kSpriteRendererHook + 2, 1) != 0xB4u ||
-            state.session.ReadRom(kSpriteRendererHook + 3, 1) != 0x00u) {
-            g_layoutStatus = "The sprite renderer is already modified; independent layouts were not installed.";
-            return false;
-        }
-
-        RomUndoSnapshot snapshot = state.session.CreateUndoSnapshot(state.selectedEventIndex);
-        WriteBytes(state.session, kIndependentLayoutHeader,
-            kIndependentLayoutMagic.data(), kIndependentLayoutMagic.size());
-        constexpr std::array<unsigned char, 50> routine = {
-            0x86, 0xFC,                         // STX $FC
-            0xE0, 0x40, 0x05,                   // CPX #$0540
-            0xD0, 0x20,                         // BNE defaultBank
-            0xAD, 0x60, 0x05,                   // LDA $0560
-            0xF0, 0x1B,                         // BEQ defaultBank
-            0x3A,                               // DEC
-            0xC9, 0x73, 0x00,                   // CMP #$0073
-            0xB0, 0x15,                         // BCS defaultBank
-            0x0A, 0xDA, 0xAA,                   // ASL / PHX / TAX
-            0xBF, 0x70, 0x8F, 0xFE,             // LDA.l $FE8F70,X
-            0xFA, 0xF0, 0x0B,                   // PLX / BEQ defaultBank
-            0xA8, 0xE2, 0x20,                   // TAY / SEP #$20
-            0xA9, 0xFE, 0x48, 0xAB,             // LDA #$FE / PHA / PLB
-            0xC2, 0x20, 0x98, 0x6B,             // REP #$20 / TYA / RTL
-            0xE2, 0x20, 0xA9, 0x04, 0x48, 0xAB, // defaultBank: DBR = $04
-            0xC2, 0x20, 0xB4, 0x00, 0x6B        // REP #$20 / LDY $00,X / RTL
-        };
-        WriteBytes(state.session, kIndependentLayoutHookRoutine, routine.data(), routine.size());
-        for (int frame = 0; frame < kFrameCount; ++frame) {
-            state.session.WriteRom(kIndependentLayoutPointerTable + static_cast<unsigned>(frame) * 2u, 2, 0);
-        }
-        state.session.WriteRom(kSpriteRendererHook, 1, 0x22);
-        state.session.WriteRom(kSpriteRendererHook + 1, 1, kIndependentLayoutHookRoutine & 0xFFu);
-        state.session.WriteRom(kSpriteRendererHook + 2, 1, (kIndependentLayoutHookRoutine >> 8) & 0xFFu);
-        state.session.WriteRom(kSpriteRendererHook + 3, 1, (kIndependentLayoutHookRoutine >> 16) & 0xFFu);
-        CommitUndoSnapshot(state, std::move(snapshot));
-        g_layoutStatus = "Independent frame-position support installed.";
-        return true;
-    }
-
-    bool MakeFrameIndependent(EditorState& state, int frame)
-    {
-        if (!InstallIndependentLayouts(state)) return false;
-        if (IndependentFrameAssemblyAddress(state.session, frame)) return true;
-
-        RomUndoSnapshot snapshot = state.session.CreateUndoSnapshot(state.selectedEventIndex);
-        const unsigned source = OriginalFrameAssemblyAddress(state.session, frame);
-        const unsigned destination = kIndependentLayoutRecords + static_cast<unsigned>(frame) * kIndependentLayoutRecordSize;
-        const unsigned pieceCount = (std::min)(state.session.ReadRom(source, 1), static_cast<unsigned>(kSlotsPerFrame));
-        for (unsigned i = 0; i < kIndependentLayoutRecordSize; ++i) {
-            state.session.WriteRom(destination + i, 1, 0);
-        }
-        for (unsigned i = 0; i < 1u + pieceCount * 4u; ++i) {
-            state.session.WriteRom(destination + i, 1, state.session.ReadRom(source + i, 1));
-        }
-        state.session.WriteRom(kIndependentLayoutPointerTable + static_cast<unsigned>(frame) * 2u,
-            2, destination & 0xFFFFu);
-        CommitUndoSnapshot(state, std::move(snapshot));
-        g_layoutStatus = "Frame " + std::to_string(frame + 1) + " now has independent positions.";
-        return true;
-    }
-
-    void RestoreFrameSharedLayout(EditorState& state, int frame)
-    {
-        if (!IndependentFrameAssemblyAddress(state.session, frame)) return;
-        RomUndoSnapshot snapshot = state.session.CreateUndoSnapshot(state.selectedEventIndex);
-        state.session.WriteRom(kIndependentLayoutPointerTable + static_cast<unsigned>(frame) * 2u, 2, 0);
-        CommitUndoSnapshot(state, std::move(snapshot));
-        g_layoutStatus = "Frame " + std::to_string(frame + 1) + " uses the original shared layout again.";
-    }
 
     struct FramePiece {
         int x = 0;
@@ -399,40 +443,17 @@ namespace {
 
     void DrawSelectedFramePositions(EditorState& state)
     {
-        bool independent = IndependentFrameAssemblyAddress(state.session, g_selectedFrame) != 0;
         ImGui::Text("Assembly positions for frame %d", g_selectedFrame + 1);
         ImGui::SameLine();
-        ImGui::TextDisabled(independent ? "Independent layout" : "Original shared layout");
-        if (!independent) {
-            ImGui::BeginDisabled(!state.session.IsExpandedRom());
-            if (ImGui::Button("Make Frame Independent")) {
-                independent = MakeFrameIndependent(state, g_selectedFrame);
-            }
-            ImGui::EndDisabled();
-            if (!state.session.IsExpandedRom() && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
-                ImGui::SetTooltip("Expand the ROM first.");
-            }
-        }
-        else {
-            if (ImGui::Button("Use Original Shared Layout")) {
-                RestoreFrameSharedLayout(state, g_selectedFrame);
-                independent = false;
-            }
-        }
-        ImGui::SameLine();
-        ImGui::TextDisabled("Only independent positions affect this frame alone.");
-        if (!g_layoutStatus.empty()) {
-            ImGui::TextDisabled("%s", g_layoutStatus.c_str());
-        }
+        ImGui::TextDisabled("Original shared layout");
+        ImGui::TextDisabled("Position changes affect every frame that uses this assembly.");
 
         const unsigned assembly = FrameAssemblyAddress(state.session, g_selectedFrame);
         const auto pieceAddresses = ReadFramePieceAddresses(state.session, g_selectedFrame);
 
         constexpr ImGuiTableFlags flags = ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingFixedFit |
             ImGuiTableFlags_ScrollX;
-        ImGui::BeginDisabled(!independent);
         if (!ImGui::BeginTable("SelectedFramePositions", kSlotsPerFrame, flags, ImVec2(0.0f, 72.0f))) {
-            ImGui::EndDisabled();
             return;
         }
         for (int slot = 0; slot < kSlotsPerFrame; ++slot) {
@@ -494,7 +515,6 @@ namespace {
             ImGui::PopID();
         }
         ImGui::EndTable();
-        ImGui::EndDisabled();
     }
 
     void DrawCharacterSheet(const SC4Core& core, int selectedTile)
@@ -560,6 +580,7 @@ namespace {
 
     static unsigned EventAssemblyOffset(const EventInfo& event)
     {
+            
         switch (event.eventId & 0xFF) {
         case 0x01: return 0x9061;
         case 0x02: return 0x900C;
@@ -599,8 +620,7 @@ namespace {
         // case 0x26: return 0x819A;
         // case 0x27: return 0x819F;
         // case 0x28: return 0x81A9;
-
-        case 0x2A: return 0xAD7D;
+    
         case 0x2C: return 0x99EE;
         case 0x30: return 0x8DEF;
         case 0x31: return 0x93BE;

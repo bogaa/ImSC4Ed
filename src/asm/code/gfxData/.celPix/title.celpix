@@ -1,0 +1,104 @@
+{
+  "version": 8,
+  "current": 4,
+  "entries": [
+    {
+      "kind": "file",
+      "name": "GFX_castleMap1_8bpp_linear.fig",
+      "path": "../misc/GFX_castleMap1_8bpp_linear.fig",
+      "session": {
+        "pixel_preset_id": "preset.pixel.psx-8bpp",
+        "palette_preset_id": "preset.palette.bgr555-snes",
+        "palette_mode": "entry",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 16,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "entry": 2,
+        "offset": 0
+      }
+    },
+    {
+      "kind": "palette",
+      "name": "PAL_map_2_tiles.col",
+      "path": "../misc/PAL_map_2_tiles.col",
+      "palette_preset_id": "preset.palette.bgr555"
+    },
+    {
+      "kind": "palette",
+      "name": "PAL_mapLogo.col",
+      "path": "../misc/PAL_mapLogo.col",
+      "palette_preset_id": "preset.palette.bgr555"
+    },
+    {
+      "kind": "file",
+      "name": "GFX_titleScreenLogoBig.fig",
+      "path": "../misc/GFX_titleScreenLogoBig.fig",
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555-snes",
+        "palette_mode": "entry",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 14,
+        "rows": 20,
+        "palette_row": 1,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "entry": 2,
+        "offset": 0
+      }
+    },
+    {
+      "kind": "file",
+      "name": "tileMap_titleScreenLogoBig_BG1.map",
+      "path": "../misc/tileMap_titleScreenLogoBig_BG1.map",
+      "content_kind": "tilemap",
+      "tile_source": {
+        "mode": "entry",
+        "entry_index": 3
+      },
+      "session": {
+        "pixel_preset_id": "preset.pixel.snes-4bpp",
+        "palette_preset_id": "preset.palette.bgr555-snes",
+        "palette_mode": "entry",
+        "compression_id": "compression.none"
+      },
+      "view": {
+        "columns": 32,
+        "rows": 16,
+        "palette_row": 0,
+        "offset": 0,
+        "byte_nudge": 0,
+        "block_columns": 1,
+        "block_rows": 1,
+        "block_order": "row",
+        "two_dimensional": false,
+        "bitmap_width": 0
+      },
+      "palette": {
+        "entry": 2,
+        "offset": 0
+      }
+    }
+  ]
+}

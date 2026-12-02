@@ -1,7 +1,7 @@
 lorom
  
-  
-
+  !idleAnim = 1              ; options  
+  !stairColliFix = 1
 
 if read1($80FFD7) >= $0A     ; free bank 
 	!is_expanded = 1
@@ -13,13 +13,10 @@ endif
     pushPC         
 
     incsrc "code/labels.asm"				
-    incsrc "code/letterAssigne.asm"	
     padbyte $ff
 
 
-
- 
-    incsrc "code/patches.asm"
+    incsrc "code/game.asm"
 
 
 
